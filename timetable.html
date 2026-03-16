@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>GIS Study Dashboard</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Segoe UI;
+        background: #0f172a;
+        color: white;
+      }
+
+      .app {
+        max-width: 900px;
+        margin: auto;
+        padding: 20px;
+      }
+
+      /* HEADER */
+
+      header {
+        background: #1e293b;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+      }
+
+      #clock {
+        font-size: 18px;
+        margin-top: 5px;
+      }
+
+      button {
+        margin-top: 10px;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 8px;
+        background: #22c55e;
+        color: white;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #4ade80;
+      }
+
+      /* NEXT CLASS CARD */
+
+      .todayCard {
+        margin-top: 20px;
+        background: #1e293b;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+      }
+
+      /* TIMETABLE */
+
+      .timetable {
+        margin-top: 20px;
+        background: #1e293b;
+        padding: 20px;
+        border-radius: 12px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        border: 1px solid #334155;
+        padding: 8px;
+        text-align: center;
+      }
+
+      th {
+        background: #334155;
+      }
+
+      td:hover {
+        transform: scale(1.05);
+        transition: 0.2s;
+        cursor: pointer;
+      }
+
+      /* COURSE COLORS */
+
+      .spatial {
+        background: #22c55e;
+      }
+      .transport {
+        background: #3b82f6;
+      }
+      .database {
+        background: #9ca3af;
+      }
+      .image {
+        background: #ef4444;
+      }
+      .web {
+        background: #16a34a;
+      }
+      .law {
+        background: #84cc16;
+      }
+      .research {
+        background: #d1d5db;
+        color: black;
+      }
+      .urban {
+        background: #6366f1;
+      }
+
+      /* MOBILE */
+
+      @media (max-width: 700px) {
+        table {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="app">
+      <header>
+        <h1>GIS Study Dashboard</h1>
+
+        <div id="clock"></div>
+
+        <button onclick="enableNotifications()">Enable Reminder</button>
+      </header>
+
+      <section class="todayCard">
+        <h2>Next Class</h2>
+
+        <div id="nextClass">Checking schedule...</div>
+      </section>
+
+      <section class="timetable">
+        <h2>Weekly Timetable</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Mon</th>
+              <th>Tue</th>
+              <th>Wed</th>
+              <th>Thu</th>
+              <th>Fri</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>7-8</td>
+              <td class="spatial">Spatial Analysis</td>
+              <td class="transport">Transport Planning</td>
+              <td class="database">GIS Database</td>
+              <td class="image">Image Analysis</td>
+              <td class="spatial">Spatial Analysis</td>
+            </tr>
+
+            <tr>
+              <td>8-9</td>
+              <td class="spatial">Spatial Analysis</td>
+              <td class="transport">Transport Planning</td>
+              <td class="database">GIS Database</td>
+              <td class="image">Image Analysis</td>
+              <td class="spatial">Spatial Analysis</td>
+            </tr>
+
+            <tr>
+              <td>9-10</td>
+              <td></td>
+              <td class="transport">Transport Planning</td>
+              <td class="database">GIS Database</td>
+              <td class="image">Image Analysis</td>
+              <td class="spatial">Spatial Analysis</td>
+            </tr>
+
+            <tr>
+              <td>10-11</td>
+              <td class="spatial">Spatial Analysis</td>
+              <td></td>
+              <td class="web">Web Mapping</td>
+              <td class="database">GIS Database</td>
+              <td class="law">Property Law</td>
+            </tr>
+
+            <tr>
+              <td>11-12</td>
+              <td class="spatial">Spatial Analysis</td>
+              <td class="law">Property Law</td>
+              <td class="web">Web Mapping</td>
+              <td class="database">GIS Database</td>
+              <td class="law">Property Law</td>
+            </tr>
+
+            <tr>
+              <td>12-1</td>
+              <td class="spatial">Spatial Analysis</td>
+              <td class="law">Property Law</td>
+              <td class="web">Web Mapping</td>
+              <td class="image">Image Analysis</td>
+              <td class="law">Property Law</td>
+            </tr>
+
+            <tr>
+              <td>1-2</td>
+              <td class="law">Property Law</td>
+              <td class="law">Property Law</td>
+              <td class="research">Research Method</td>
+              <td class="image">Image Analysis</td>
+              <td class="urban">Urban Regional</td>
+            </tr>
+
+            <tr>
+              <td>2-3</td>
+              <td class="law">Property Law</td>
+              <td class="web">Web Mapping</td>
+              <td class="research">Research Method</td>
+              <td class="image">Image Analysis</td>
+              <td class="urban">Urban Regional</td>
+            </tr>
+
+            <tr>
+              <td>3-4</td>
+              <td class="law">Property Law</td>
+              <td class="web">Web Mapping</td>
+              <td class="research">Research Method</td>
+              <td></td>
+              <td class="urban">Urban Regional</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <script>
+      /* LIVE CLOCK */
+
+      function updateClock() {
+        let now = new Date();
+
+        document.getElementById("clock").innerHTML = now.toLocaleTimeString();
+      }
+
+      setInterval(updateClock, 1000);
+
+      /* ENABLE NOTIFICATIONS */
+
+      function enableNotifications() {
+        if (Notification.permission !== "granted") {
+          Notification.requestPermission();
+        }
+      }
+
+      /* CLASS DATA */
+
+      const classes = [
+        { day: "Monday", time: "10:00", name: "Spatial Analysis" },
+        { day: "Tuesday", time: "14:00", name: "Web Mapping" },
+        { day: "Wednesday", time: "13:00", name: "Research Methodology" },
+        { day: "Thursday", time: "07:00", name: "Digital Image Analysis" },
+        { day: "Friday", time: "10:00", name: "Real Property Law" },
+      ];
+
+      /* REMINDER SYSTEM */
+
+      function checkReminder() {
+        let now = new Date();
+
+        let today = now.toLocaleDateString("en-US", { weekday: "long" });
+
+        classes.forEach((c) => {
+          if (c.day === today) {
+            let [h, m] = c.time.split(":");
+
+            let classTime = new Date();
+
+            classTime.setHours(h, m, 0);
+
+            let diff = (classTime - now) / 60000;
+
+            if (diff > 59 && diff < 61) {
+              new Notification("Class Reminder", {
+                body: c.name + " starts in 1 hour",
+              });
+            }
+          }
+        });
+      }
+
+      setInterval(checkReminder, 60000);
+
+      /* NEXT CLASS DISPLAY */
+
+      function nextClass() {
+        let now = new Date();
+
+        let today = now.toLocaleDateString("en-US", { weekday: "long" });
+
+        let upcoming = classes.find((c) => c.day === today);
+
+        if (upcoming) {
+          document.getElementById("nextClass").innerHTML =
+            upcoming.name + " at " + upcoming.time;
+        }
+      }
+
+      nextClass();
+    </script>
+  </body>
+</html>
+
+<!-- SMART REMINDER + DEVELOPER CREDIT -->
+
+<style>
+  .devFooter {
+    text-align: center;
+    margin-top: 30px;
+    padding: 15px;
+    font-size: 14px;
+    color: #cbd5f5;
+  }
+
+  .devFooter img {
+    width: 20px;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+</style>
+
+<div class="devFooter">
+  <img
+    src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"
+  />
+
+  Developed by <b>@_kipkurui_enoc</b>
+</div>
+
+<script>
+  /* FULL CLASS SCHEDULE */
+
+  const fullSchedule = [
+    { day: "Monday", time: "07:00", name: "Spatial Analysis" },
+    { day: "Monday", time: "10:00", name: "Spatial Analysis" },
+    { day: "Monday", time: "13:00", name: "Real Property Law" },
+    { day: "Monday", time: "16:00", name: "Urban & Regional Planning" },
+
+    { day: "Tuesday", time: "07:00", name: "Transport Planning" },
+    { day: "Tuesday", time: "11:00", name: "Real Property Law" },
+    { day: "Tuesday", time: "14:00", name: "Web Mapping" },
+
+    { day: "Wednesday", time: "07:00", name: "GIS Database Systems" },
+    { day: "Wednesday", time: "10:00", name: "Web Mapping" },
+    { day: "Wednesday", time: "13:00", name: "Research Methodology" },
+
+    { day: "Thursday", time: "07:00", name: "Digital Image Analysis" },
+    { day: "Thursday", time: "10:00", name: "GIS Database Systems" },
+    { day: "Thursday", time: "12:00", name: "Digital Image Analysis" },
+
+    { day: "Friday", time: "07:00", name: "Spatial Analysis" },
+    { day: "Friday", time: "10:00", name: "Real Property Law" },
+    { day: "Friday", time: "13:00", name: "Urban & Regional Planning" },
+  ];
+
+  /* SMART REMINDER SYSTEM */
+
+  function smartReminder() {
+    let now = new Date();
+
+    let today = now.toLocaleDateString("en-US", { weekday: "long" });
+
+    fullSchedule.forEach((cls) => {
+      if (cls.day === today) {
+        let [h, m] = cls.time.split(":");
+
+        let classTime = new Date();
+
+        classTime.setHours(h, m, 0);
+
+        let diff = (classTime - now) / 60000;
+
+        if (diff > 59 && diff < 61) {
+          new Notification("Class Reminder", {
+            body: cls.name + " starts in 1 hour",
+          });
+        }
+      }
+    });
+  }
+
+  setInterval(smartReminder, 60000);
+</script>
